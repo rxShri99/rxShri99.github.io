@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
       exclude: /node_modules/,
       use: ['raw-loader', 'glslify-loader'],
     });
+    // ASCII portrait (public/ascii-art.txt) is inlined, same as the shaders.
+    config.module.rules.push({
+      test: /\.txt$/,
+      exclude: /node_modules/,
+      use: 'raw-loader',
+    });
     // Site content: YAML parsed at BUILD time and inlined into the bundle —
     // nothing is fetched at runtime, so content is loaded before the site is.
     config.module.rules.push({
