@@ -118,13 +118,12 @@ export default function AsciiPortrait({
   const kickRef = useRef<(() => void) | null>(null);
   const [mounted, setMounted] = useState(false);
 
-  activeRef.current = active;
-
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
+    activeRef.current = active;
     if (active) kickRef.current?.();
   }, [active]);
 
