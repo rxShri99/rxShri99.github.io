@@ -16,8 +16,9 @@ import asciiArtRaw from '../../public/ascii-art.txt';
 /** Matches PAGE_HEIGHTS_VH: Hero, Experience, Projects, Skills, Community, About. */
 const ABOUT_PAGE_INDEX = 5;
 
-const BODY =
-  'text-base md:text-lg text-white/75 [text-shadow:0_0_10px_rgba(0,0,0,1),0_1px_2px_rgba(0,0,0,0.95)]';
+const TYPE_SHADOW =
+  '[text-shadow:0_0_14px_rgba(0,0,0,1),0_1px_3px_rgba(0,0,0,0.95)]';
+const BODY = `text-base md:text-lg text-white/90 ${TYPE_SHADOW}`;
 
 /** Gap between a bio line and the first glyph of the ASCII portrait. */
 const GUTTER = 32;
@@ -285,7 +286,7 @@ function Highlights({
       {about.highlights.map((item) => (
         <li
           key={item}
-          className="flex items-center gap-2 whitespace-nowrap text-sm text-white/60 md:text-base"
+          className={`flex items-center gap-2 whitespace-nowrap text-sm text-white/80 md:text-base ${TYPE_SHADOW}`}
         >
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
           {item}
@@ -410,7 +411,9 @@ export default function About() {
     >
       <div className="mx-auto w-full max-w-5xl">
         <Parallax speed={0.35}>
-          <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+          <h2
+            className={`text-4xl font-bold tracking-tight text-white md:text-5xl ${TYPE_SHADOW}`}
+          >
             About Me
           </h2>
         </Parallax>

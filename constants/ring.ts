@@ -28,6 +28,15 @@ export const RING_GEOMETRY_ARGS = [BASE_RADIUS, 0.15, 16, 100] as const;
 /** How fast each ring spins around its own axis (divided by its radius). */
 export const RING_SPIN_SPEED = 0.03;
 
+/**
+ * Glow per page, multiplied into the ring opacity. Additive blending treats
+ * that as brightness. About is a reading page, so the rings quiet down there
+ * and ease back as the quote arrives.
+ *   0 Hero, 1 Experience, 2 Projects, 3 Skills, 4 Community, 5 About,
+ *   6 Quote, 7 Contact.
+ */
+export const PAGE_RING_GAIN = [1, 1, 1, 1, 1, 0.55, 0.85, 1];
+
 /** Static shader-material config (uniform values set once at creation). */
 export const RING_MATERIAL = {
   lightDir: [0, 0, 10] as const,

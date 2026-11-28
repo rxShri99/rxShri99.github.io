@@ -23,6 +23,7 @@ import {
   QUOTE_S_OFFSET_Z,
   RADIUSES,
   RING_GEOMETRY_ARGS,
+  PAGE_RING_GAIN,
   RING_MATERIAL,
   RING_SCALES,
   RING_SPIN_SPEED,
@@ -233,7 +234,10 @@ const Ring = ({ scrollRef, entranceReady = true }: RingProps) => {
 
     // Additive blending means alpha above 1 reads as brightness, so the glow
     // spring can flash the rings on impact without touching their colour.
-    const flashOpacity = RING_MATERIAL.baseOpacity * glow.get();
+    const flashOpacity =
+      RING_MATERIAL.baseOpacity *
+      glow.get() *
+      interpolate(PAGE_RING_GAIN, progress);
 
     const midX = interpolate(PAGE_X_POSITIONS, progress);
     const midY = interpolate(midPageY, progress);
